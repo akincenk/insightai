@@ -220,10 +220,11 @@ On 2026-11-26 the answers cited the right page 87% of the time; the off-page cit
 
 | Prompt | Citation precision, 3 runs | Correct | Unanswerable: said "could not find" | False "could not find" |
 | --- | --- | --- | --- | --- |
-| before (2026-11-26 rule) | 0.852, 0.870, 0.902 | 30 / 30 in the last two (29 / 30 in the first) | 10 / 10 | 0 / 30 in the last two |
+| before (2026-11-26 rule) | 0.870, 0.902 | 30 / 30 | 10 / 10 | 0 / 30 |
 | **strict citations** | **0.923, 0.946, 0.918** | **30 / 30** each | **10 / 10** each | **0 / 30** each |
 
-- The worst strict run is above the best run of the old rule. Answers carry fewer citations (49 to 56 across the 30 answers instead of 61) and none of the other numbers moved.
+- The worst strict run is above the best run of the old rule. Answers carry fewer citations (49 to 56 across the 30 answers instead of 69 in the stored old run) and none of the other numbers moved.
+- Correction (2026-11-28): this table first listed a third old-rule run, 0.852 with 29 / 30 correct, 1 / 30 false "could not find" and 61 citations. Those are exactly the numbers of the stored rerank run (`answers-vector-rerank.json`), not a vector run, so the row now has the two vector runs. The conclusion does not change.
 - What is left is mostly honest context: for the fridge question the answer cites the 2 to 8 °C range on the page before the excursion procedure, which is the right excerpt for that sentence but not the gold page.
 - [`eval/results/answers-vector.json`](eval/results/answers-vector.json) is the middle run (0.923). The rerank row above was measured with the old rule and was not re-run.
 - Guard: `tests/test_api.py::test_answer_prompt_asks_for_strict_citations` fails if the rule leaves the prompt.
