@@ -8,6 +8,7 @@ from openai import OpenAI
 
 EMBEDDING_MODEL = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
 CHAT_MODEL = os.getenv("OPENAI_CHAT_MODEL", "gpt-5.4-mini")
+REASONING_EFFORT = os.getenv("OPENAI_REASONING_EFFORT")  # e.g. "none"; unset = the model's default
 EMBED_BATCH_SIZE = 100
 
 INSTRUCTIONS = (
@@ -46,5 +47,6 @@ def answer(question: str, contexts: list[str]) -> str:
         model=CHAT_MODEL,
         instructions=INSTRUCTIONS,
         input=f"Document excerpts:\n{excerpts}\n\nQuestion: {question}",
+        **({"reasoning": {"effort": REASONING_EFFORT}} if REASONING_EFFORT else {}),
     )
     return resp.output_text

@@ -2,6 +2,13 @@ import numpy as np
 import pymupdf
 import pytest
 
+
+def pytest_configure(config):
+    # opentelemetry-api 1.46 (imported by fastapi's telemetry) warns about its own _logs module at import time;
+    # third-party, nothing we can fix here. Kept out of pyproject so dependency files stay untouched.
+    config.addinivalue_line("filterwarnings", "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning")
+
+
 VOCAB = ["python", "snake", "language", "coffee", "bean", "drink", "the", "is"]
 
 
