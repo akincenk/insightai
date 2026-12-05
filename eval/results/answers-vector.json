@@ -2,41 +2,47 @@
  "summary": {
   "correct": "30/30",
   "cited": "30/30",
-  "citation_precision": 0.923,
+  "citation_precision": 0.944,
   "gold_page_retrieved": "30/30",
   "false_abstentions": "0/30",
-  "abstained_when_unanswerable": "10/10"
+  "abstained_when_unanswerable": "10/10",
+  "answer_seconds": 221.2,
+  "output_tokens": 5870,
+  "reasoning_effort": "low"
  },
  "rows": [
   {
    "q": "What is form RX-17 used for?",
-   "answer": "Form RX-17 is filled in by the receiver when the delivered quantity differs from the advance ship notice by more than two percent, and when this occurs, the supplier is charged a handling fee [1].",
+   "answer": "Form RX-17 is filled in by the receiver when the delivered quantity differs from the advance ship notice by more than two percent, and the supplier is then charged a handling fee [1].",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 1.84
   },
   {
    "q": "What does error E-42 on a scanner mean?",
-   "answer": "According to the provided documents, error E-42 on a handheld scanner means that the device has lost its connection to the warehouse management system [1]. The recommended action is to dock the scanner for two minutes to resync before calling the help desk [1].",
+   "answer": "According to the provided documents, error E-42 on a handheld scanner means that **the device has lost its connection to the warehouse management system** [1]. The recommended action is to dock the scanner for two minutes to resync before calling the help desk [1].",
    "correct": true,
    "cited": true,
    "citations": 2,
    "gold_citations": 2,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 2.05
   },
   {
    "q": "What has to be written on a box that has an RMA number?",
-   "answer": "According to the document, the return authorisation number starting with RMA must be written on the **outside of the box** [1].",
+   "answer": "According to the documents, the return authorisation number starting with RMA must be written on the **outside of the box** [1].",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 1.69
   },
   {
    "q": "What happens to grade B electronics?",
@@ -46,127 +52,140 @@
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 1.25
   },
   {
    "q": "Who may post an inventory adjustment?",
-   "answer": "According to the documents, only the inventory controller may post an inventory adjustment [1].",
+   "answer": "According to the documents, only the **inventory controller** may post an inventory adjustment. [1]",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 1.26
   },
   {
    "q": "What is the cut-off time for same-day shipping?",
-   "answer": "The cut-off time for same-day shipping is 2 p.m. Orders released to the floor before 2 p.m. ship the same day, while orders released later ship the next working day [1].",
+   "answer": "According to the documents, the cut-off time for same-day shipping is **2 p.m.** Orders released to the floor before 2 p.m. ship the same day, while orders released later ship the next working day. [1]",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 1.75
   },
   {
    "q": "How long must passwords be?",
-   "answer": "According to the provided documents, passwords must be at least **14 characters** long [1].",
+   "answer": "According to the provided documents, passwords must be at least 14 characters long [1].",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 0.95
   },
   {
    "q": "A delivery came in with fewer boxes than the supplier announced. What paperwork do I need?",
-   "answer": "Based on the provided excerpts, the following paperwork applies:\n\n- **Standard receiving documents:** The driver must hand over the **bill of lading**, and you will check the seal number against the **advance ship notice** before opening the dock doors [2]. Each pallet is also scanned and counted against the **purchase order** [1].\n\n- **Discrepancy form:** If the delivered quantity differs from the advance ship notice by **more than two percent**, you must fill in **form RX-17**, and the supplier will be charged a handling fee [1].\n\nIn short, you will need the bill of lading, the advance ship notice, and the purchase order for the standard count [1][2], and if the shortfall exceeds the two-percent threshold, you must also complete form RX-17 [1]. If the difference is two percent or less, the excerpts do not specify any additional paperwork.",
+   "answer": "Based on the provided documents, if the delivered quantity differs from the advance ship notice by **more than two percent**, the receiver must fill in **form RX-17**, and the supplier will be charged a handling fee [1].\n\nIf the discrepancy is two percent or less, the documents do not specify any additional paperwork beyond the standard receiving process (which involves checking the bill of lading and seal number against the advance ship notice) [2].\n\nSo the key threshold is the 2% difference: above it, you need form RX-17; at or below it, no special discrepancy form is mentioned in these excerpts.",
    "correct": true,
    "cited": true,
-   "citations": 6,
-   "gold_citations": 4,
+   "citations": 2,
+   "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 6.67
   },
   {
    "q": "My handheld cannot reach the stock system. What should I do?",
-   "answer": "According to the documentation, if your handheld scanner has lost its connection to the warehouse management system (indicated by error E-42), you should **dock the device for two minutes to resync it** before calling the help desk [1].\n\nIf the problem is not accompanied by error E-42, the excerpts do not provide further guidance, so you may need to contact the help desk directly.",
+   "answer": "According to the document, if your handheld scanner has lost its connection to the warehouse management system (which may show error E-42), you should **dock it for two minutes to resync** before calling the help desk [1].",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 3.28
   },
   {
    "q": "Can I give back a product I bought three weeks ago?",
-   "answer": "Yes, you can return a product you bought three weeks ago, as long as it meets the stated conditions. According to the return policy, customers may return unused items within 30 days of delivery, provided the original packaging is intact [1]. Since three weeks (21 days) falls within that 30-day window, you are eligible. However, you must also obtain a return authorisation number (starting with \"RMA\") and write it on the outside of the box before sending the item back [1].",
+   "answer": "Yes. According to the returns policy, customers may return unused items within 30 days of delivery, provided the item is in its original packaging and the return authorisation number (starting with RMA) is written on the outside of the box [1]. Since three weeks (21 days) falls within the 30-day window, you would be eligible to return the product as long as it meets those conditions.",
    "correct": true,
    "cited": true,
-   "citations": 2,
-   "gold_citations": 2,
+   "citations": 1,
+   "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 3.75
   },
   {
    "q": "What do I inspect on a lift truck before I start working?",
-   "answer": "Before the first lift of every shift, you should inspect the following items on the forklift:\n\n- **Forks**\n- **Chains**\n- **Hydraulic hoses**\n- **Horn**\n- **Lights**\n- **Seat belt**\n\nAfter checking these items, you sign the daily checklist on the truck's tablet. If any item fails its check, the truck must be taken out of service. [1]\n\nIn addition, while not a truck inspection itself, you must wear safety boots and a high-visibility vest on the warehouse floor at all times, and cut-resistant gloves are required if you are opening cartons with a blade. [2]",
+   "answer": "According to the forklift pre-use check procedure, before the first lift of every shift you must inspect the following items:\n\n- Forks\n- Chains\n- Hydraulic hoses\n- Horn\n- Lights\n- Seat belt\n\nAfter inspecting these items, you sign the daily checklist on the truck tablet. If any item fails the check, the truck is taken out of service [1].",
    "correct": true,
    "cited": true,
-   "citations": 2,
+   "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 3.28
   },
   {
    "q": "Where can I plug in the electric lift trucks to recharge them?",
-   "answer": "According to the provided documents, electric trucks may only be plugged in to recharge at the **ventilated charging bay** [1]. The document states that \"Electric trucks are charged only in the ventilated charging bay,\" indicating that no other location is permitted for charging. [1]\n\nAdditionally, opportunity charging (charging during breaks) is allowed, but only when the battery level is above thirty percent. [1]",
+   "answer": "According to the provided documents, electric lift trucks can only be plugged in to recharge in the **ventilated charging bay** [1]. No other location is permitted for charging.",
    "correct": true,
    "cited": true,
-   "citations": 3,
-   "gold_citations": 3,
+   "citations": 1,
+   "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 2.4
   },
   {
    "q": "How often does my permit to drive the lift truck need renewing?",
-   "answer": "According to the internal licensing policy, a forklift driving licence expires after **three years** and must be renewed by passing a practical test with a certified trainer [1].",
+   "answer": "According to the documents, your forklift licence expires after **three years** and renewal requires a practical test with a certified trainer [1].",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 2.09
   },
   {
    "q": "A box arrived soaked. Where do I put it?",
-   "answer": "A soaked (wet) carton should be **photographed, set aside in the quarantine cage, and recorded as damaged on receipt** [1]. After that, the buyer will decide within three working days whether to return it or accept a credit [1].",
+   "answer": "A soaked (wet) carton should be **photographed, set aside in the quarantine cage, and recorded as damaged on receipt** [1].",
    "correct": true,
    "cited": true,
-   "citations": 2,
-   "gold_citations": 2,
+   "citations": 1,
+   "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 2.48
   },
   {
    "q": "Do I need an appointment before a lorry arrives at the dock?",
-   "answer": "Yes. According to the receiving procedure, every inbound truck must be booked through the dock scheduler at least 24 hours before arrival [1]. So an appointment (i.e., a booking) is required in advance; a lorry cannot simply show up at the dock without it.",
+   "answer": "Yes. According to the receiving procedure, every inbound truck must be booked through the dock scheduler at least 24 hours ahead of its arrival [1]. So an appointment is required, and it must be arranged no later than one day before the lorry is due at the dock.",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 3.12
   },
   {
    "q": "How quickly do we reply to customer emails?",
-   "answer": "Customer emails are answered within one business day. [1]",
+   "answer": "According to the documents, customer emails are answered within one business day [1].",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 1.33
   },
   {
    "q": "A customer complained twice about the same thing. Who handles it?",
@@ -176,27 +195,30 @@
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 1.83
   },
   {
    "q": "How many weeks off do I get after five years?",
-   "answer": "According to the vacation policy, full-time staff earn **three weeks** of paid vacation starting from the fifth year of employment [1].",
+   "answer": "After five years, you get **three weeks** of paid vacation. [1]",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 2.03
   },
   {
    "q": "I was ill for two days. Do I need a medical certificate?",
-   "answer": "No, you do not need a medical certificate. According to the sick days policy, a doctor's note is only required after **three consecutive sick days** [1]. Since you were ill for only two days, you are below that threshold and no certificate is needed. You simply needed to phone your shift lead before the start of the shift [1].",
+   "answer": "No, you do not need a medical certificate. According to the sick days policy, a doctor's note is only required after **three consecutive sick days** [1]. Since you were ill for only two days, you fall below that threshold and are not required to provide one.",
    "correct": true,
    "cited": true,
-   "citations": 2,
-   "gold_citations": 2,
+   "citations": 1,
+   "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 2.5
   },
   {
    "q": "What footwear is required in the warehouse?",
@@ -206,167 +228,188 @@
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 1.49
   },
   {
    "q": "Someone was almost hit by a pallet but nobody was injured. Do I report it?",
-   "answer": "Yes, you must report it. According to the procedure, every incident or near miss is reported to the shift lead before the end of the shift, **even when nobody is hurt** [2]. So in your case—where someone was almost hit by a pallet but no one was injured—you still need to report it to your shift lead before the shift ends. Those reports are then reviewed every week to help remove the cause [2].",
+   "answer": "Yes, you must report it. According to the policy on incidents and near misses, **every incident or near miss is reported to the shift lead before the end of the shift, even when nobody is hurt** [2]. So even though no one was injured in this case, it still needs to be reported.",
    "correct": true,
    "cited": true,
-   "citations": 2,
-   "gold_citations": 2,
+   "citations": 1,
+   "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 3.57
   },
   {
    "q": "Can I prop a fire door open?",
-   "answer": "No. According to the safety guidelines, fire doors are **never** wedged open [1]. Propping a fire door open would violate this rule.",
+   "answer": "No. According to the document, \"Fire doors are never wedged open\" [1]. Propping or wedging a fire door open is explicitly prohibited.",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 2.7
   },
   {
    "q": "What temperature range must refrigerated products stay in?",
-   "answer": "Refrigerated (chilled) products must stay between 2 and 8 degrees Celsius, from the trailer to the cold room [1].",
+   "answer": "According to the provided documents, chilled goods must stay between 2 and 8 degrees Celsius from the trailer to the cold room [1].",
    "correct": true,
    "cited": true,
    "citations": 1,
    "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 1.8
   },
   {
    "q": "The fridge goods were too warm on arrival. What now?",
-   "answer": "If the chilled goods arrived too warm, meaning the probe reading was outside the required 2–8 °C range [1], the following procedure applies:\n\n1. **Place the pallet on hold with a red tag.** [3]\n2. **The quality team decides within four hours whether the pallet can be released.** [3]\n\nIn short, the pallet is not simply accepted or rejected by the receiving team; it is quarantined with a red tag and the decision is escalated to the quality team, who must act within a four-hour window [3].",
+   "answer": "## If Chilled Goods Arrive Too Warm\n\nAccording to the documents, chilled goods must stay between **2 and 8 degrees Celsius** from the trailer to the cold room, and the probe reading is taken at receipt and logged against the purchase order [1].\n\nIf the reading is **outside that range** (i.e., the goods are too warm), the following procedure applies:\n\n1. **The pallet is placed on hold** with a **red tag** [3].\n2. The **quality team decides within four hours** whether the pallet can be released [3].\n\nSo in short: tag it red, hold it, and the quality team has a four-hour window to make the release decision.",
    "correct": true,
    "cited": true,
-   "citations": 4,
-   "gold_citations": 3,
+   "citations": 3,
+   "gold_citations": 2,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 5.4
   },
   {
    "q": "How do I send a pallet that weighs more than 30 kg?",
-   "answer": "For a pallet weighing more than 30 kg, you should book it as **less-than-truckload freight through the freight desk**. When making the booking, the freight desk will require the **pallet dimensions and weight** [1].\n\nThis is in contrast to parcels under 30 kilograms, which are sent via the parcel carrier [1].",
+   "answer": "According to the documents, shipments heavier than 30 kilograms are booked as **less-than-truckload freight through the freight desk**. The freight desk will need the **pallet dimensions and weight** to process the booking. [1]",
    "correct": true,
    "cited": true,
-   "citations": 2,
-   "gold_citations": 2,
+   "citations": 1,
+   "gold_citations": 1,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 11.63
   },
   {
    "q": "Can we fly lithium batteries to a customer?",
-   "answer": "Based on the provided documents, lithium batteries **may never go by air without the safety officer's approval** [1]. In addition, they ship only with a dangerous-goods declaration signed by a certified shipper [1].\n\nSo the short answer is: not freely. Flying lithium batteries to a customer is not permitted unless the safety officer has granted approval, and a proper dangerous-goods declaration from a certified shipper must accompany the shipment [1].",
-   "correct": true,
-   "cited": true,
-   "citations": 3,
-   "gold_citations": 3,
-   "retrieved_gold": true,
-   "abstained": false
-  },
-  {
-   "q": "How often are the fastest-selling items counted?",
-   "answer": "According to the documents, fast-moving A items (the fastest-selling items) are counted **monthly** [1].",
-   "correct": true,
-   "cited": true,
-   "citations": 1,
-   "gold_citations": 1,
-   "retrieved_gold": true,
-   "abstained": false
-  },
-  {
-   "q": "The count is off by eight units. What happens?",
-   "answer": "When a count differs from the system by eight units, this exceeds the five-unit threshold, which triggers a **blind recount by a second person**, and **only the inventory controller may post the adjustment** [2].",
-   "correct": true,
-   "cited": true,
-   "citations": 1,
-   "gold_citations": 1,
-   "retrieved_gold": true,
-   "abstained": false
-  },
-  {
-   "q": "What should I do with a suspicious email?",
-   "answer": "According to the provided documents, if you receive a suspicious email, you should report it using the **report button** and **never forward** it [1]. After you report it, the security team will respond to your report within one working day [1].",
+   "answer": "Based on the provided documents, lithium batteries **may** be shipped by air, but only under strict conditions. According to the hazardous materials policy [1]:\n\n1. They require a **dangerous-goods declaration** signed by a certified shipper.\n2. They **may never go by air without the safety officer's approval**.\n\nSo the short answer is: not freely. You can fly lithium batteries to a customer, but only if the safety officer has approved the shipment and a certified shipper has signed the dangerous-goods declaration [1].",
    "correct": true,
    "cited": true,
    "citations": 2,
    "gold_citations": 2,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 12.21
+  },
+  {
+   "q": "How often are the fastest-selling items counted?",
+   "answer": "According to the documents, the fastest-selling items (referred to as \"Fast-moving A items\") are counted **monthly** [1].",
+   "correct": true,
+   "cited": true,
+   "citations": 1,
+   "gold_citations": 1,
+   "retrieved_gold": true,
+   "abstained": false,
+   "seconds": 10.23
+  },
+  {
+   "q": "The count is off by eight units. What happens?",
+   "answer": "When a count differs from the system by more than five units (and eight units exceeds that threshold), a **blind recount by a second person** is triggered, and **only the inventory controller may post the adjustment** [2].",
+   "correct": true,
+   "cited": true,
+   "citations": 1,
+   "gold_citations": 1,
+   "retrieved_gold": true,
+   "abstained": false,
+   "seconds": 10.72
+  },
+  {
+   "q": "What should I do with a suspicious email?",
+   "answer": "According to the documents, when you receive a suspicious email, you should report it using the report button and never forward it. The security team will answer every report within one working day. [1]",
+   "correct": true,
+   "cited": true,
+   "citations": 1,
+   "gold_citations": 1,
+   "retrieved_gold": true,
+   "abstained": false,
+   "seconds": 8.55
   },
   {
    "q": "Is two-factor login required for remote access?",
-   "answer": "The documents do not specifically mention \"two-factor login.\" However, excerpt [1] states that **multi-factor authentication is mandatory for remote access** [1]. \"Multi-factor\" means two or more verification factors, which would encompass two-factor authentication, but the document does not use the specific term \"two-factor.\" It requires multi-factor authentication as the standard for remote access. [1]",
+   "answer": "Yes. According to the documents, **multi-factor authentication is mandatory for remote access** [1]. The excerpt does not specifically use the term \"two-factor,\" but it states that \"multi-factor authentication is mandatory for email, the warehouse management system and remote access\" [1]. Since two-factor authentication is a form of multi-factor authentication, the requirement for multi-factor authentication would cover two-factor login as well.",
    "correct": true,
    "cited": true,
-   "citations": 3,
-   "gold_citations": 3,
+   "citations": 2,
+   "gold_citations": 2,
    "retrieved_gold": true,
-   "abstained": false
+   "abstained": false,
+   "seconds": 10.9
   },
   {
    "q": "How many weeks of parental leave do new parents get?",
-   "answer": "I could not find the answer to this question in the provided documents. The excerpts discuss vacation [1], sick days [2], and receiving discrepancies [3], but none of them mention parental leave for new parents.",
+   "answer": "I could not find the answer in the provided documents. The excerpts cover vacation [1], sick days [2], and counting/discrepancies [3], but none of them mention parental leave.",
    "abstained": true,
-   "citations": 3
+   "citations": 3,
+   "seconds": 9.76
   },
   {
    "q": "Where can employees park their cars?",
-   "answer": "I could not find the answer in the documents. The provided excerpts cover battery charging for electric trucks [1], forklift licences [2], and emergency exits [3], but none of them contain information about where employees can park their cars.",
+   "answer": "I could not find the answer to your question in the provided documents. The excerpts cover topics such as battery charging for electric trucks [1], forklift licensing [2], and emergency exits [3], but none of them contain information about employee car parking.",
    "abstained": true,
-   "citations": 3
+   "citations": 3,
+   "seconds": 12.82
   },
   {
    "q": "On which day of the month is salary paid?",
-   "answer": "I could not find the answer to this question in the provided documents. The excerpts cover vacation policy [1], the receiving procedure for inbound trucks [2], and order cut-off/shipping times [3], but none of them mention when salary is paid.",
+   "answer": "I could not find the answer in the documents. The provided excerpts discuss vacation policies [1], receiving procedures [2], and order cut-off times [3], but none of them mention the day of the month on which salary is paid.",
    "abstained": true,
-   "citations": 3
+   "citations": 3,
+   "seconds": 9.78
   },
   {
    "q": "What is the overtime pay rate?",
-   "answer": "I could not find the overtime pay rate in the provided documents. The excerpts cover vacation policies [1], sick days [2], and counting/discrepancy procedures for receiving [3], but none of them mention overtime pay.",
+   "answer": "I could not find the overtime pay rate in the provided document excerpts. The excerpts cover vacation policies [1], sick day procedures [2], and counting/discrepancy procedures [3], but none of them mention overtime pay.",
    "abstained": true,
-   "citations": 3
+   "citations": 3,
+   "seconds": 8.12
   },
   {
    "q": "What is the Wi-Fi password for guests?",
-   "answer": "I could not find the Wi-Fi password for guests in the provided documents. The excerpts cover password policies for email, the warehouse management system, and remote access [1], emergency exit procedures [2], and handheld scanner troubleshooting [3], but none of them mention a guest Wi-Fi password.",
+   "answer": "I could not find the Wi-Fi password for guests in the provided documents. The excerpts cover password policies [1], emergency exits [2], and handheld scanner troubleshooting [3], but none of them mention a guest Wi-Fi password.",
    "abstained": true,
-   "citations": 3
+   "citations": 3,
+   "seconds": 9.23
   },
   {
    "q": "How much does the company contribute to the pension plan?",
-   "answer": "I could not find the answer in the documents. The provided excerpts cover counting/discrepancy procedures [1], carrier selection for shipments [2], and vacation entitlements [3], but none of them mention a pension plan or the company's contribution to one.",
+   "answer": "I could not find the answer in the documents. The provided excerpts cover topics such as pallet counting and discrepancies [1], carrier selection [2], and vacation policies [3], but none of them mention the company's contribution to a pension plan.",
    "abstained": true,
-   "citations": 3
+   "citations": 3,
+   "seconds": 9.37
   },
   {
    "q": "What are the cafeteria opening hours?",
-   "answer": "I could not find the answer in the documents. The provided excerpts discuss emergency exits [1], service-level targets for customer communications [2], and cycle counting procedures [3], but none of them mention a cafeteria or its opening hours.",
+   "answer": "I could not find the cafeteria opening hours in the provided documents. The excerpts cover emergency exits [1], service levels for customer communication [2], and cycle counting [3], but none of them mention cafeteria opening hours.",
    "abstained": true,
-   "citations": 3
+   "citations": 3,
+   "seconds": 8.95
   },
   {
    "q": "How do I claim travel expenses?",
-   "answer": "I could not find it in the documents. The provided excerpts cover only receiving procedures (booking trucks, seal checks), counting and discrepancy handling, and damaged goods processing. None of them contain any information about claiming travel expenses.",
+   "answer": "I could not find information about claiming travel expenses in the provided documents. The excerpts cover inbound truck receiving procedures [1], counting and discrepancy handling [2], and damaged goods protocols [3], but none of them address travel expense claims.",
    "abstained": true,
-   "citations": 0
+   "citations": 3,
+   "seconds": 10.44
   },
   {
    "q": "Is there a yearly bonus?",
-   "answer": "I could not find it in the documents. The provided excerpts cover vacation [1], forklift licences [2], and sick days [3], but none of them mention a yearly bonus.",
+   "answer": "I could not find any mention of a yearly bonus in the provided document excerpts. The documents only cover vacation [1], forklift licences [2], and sick days [3], but do not address bonuses or similar compensation.",
    "abstained": true,
-   "citations": 3
+   "citations": 3,
+   "seconds": 9.42
   },
   {
    "q": "Can I work from home on Fridays?",
-   "answer": "I could not find it in the documents. The provided excerpts cover order shipping times [1], vacation accrual and request procedures [2], and sick day notification policies [3], but none of them address a work-from-home or remote work policy, including any specific rule about Fridays.",
+   "answer": "I could not find the answer to your question in the provided documents. The excerpts cover order shipping times [1], vacation policies [2], and sick day procedures [3], but none of them address whether employees can work from home on Fridays or any remote work policy.",
    "abstained": true,
-   "citations": 3
+   "citations": 3,
+   "seconds": 8.51
   }
  ]
 }

@@ -75,6 +75,7 @@ Everything is configured through environment variables (see `.env.example`):
 - `ALLOW_NO_AUTH` (default `false`): set to `true` to run without `API_KEY`. Local development only.
 - `OPENAI_EMBEDDING_MODEL` (default `text-embedding-3-small`).
 - `OPENAI_CHAT_MODEL` (default `gpt-5.4-mini`): any model that supports the Responses API.
+- `OPENAI_REASONING_EFFORT` (optional, unset by default): sent as `reasoning.effort` (`none`, `minimal`, `low`, `medium`, `high`...). Not every model accepts every value, so nothing is sent unless you set it. The local evaluation uses `low` (see Evaluation).
 - `MAX_UPLOAD_MB` (default `10`): maximum upload size.
 - `MAX_CHUNKS_PER_UPLOAD` (default `200`): larger documents are rejected with `413`.
 - `MAX_STORE_CHUNKS` (default `2000`): total chunks kept in memory; oldest are evicted first.
@@ -226,6 +227,23 @@ On 2026-11-26 the answers cited the right page 87% of the time; the off-page cit
 - The worst strict run is above the best run of the old rule. Answers carry fewer citations (49 to 56 across the 30 answers instead of 69 in the stored old run) and none of the other numbers moved.
 - Correction (2026-11-28): this table first listed a third old-rule run, 0.852 with 29 / 30 correct, 1 / 30 false "could not find" and 61 citations. Those are exactly the numbers of the stored rerank run (`answers-vector-rerank.json`), not a vector run, so the row now has the two vector runs. The conclusion does not change.
 - What is left is mostly honest context: for the fridge question the answer cites the 2 to 8 °C range on the page before the excursion procedure, which is the right excerpt for that sentence but not the gold page.
-- [`eval/results/answers-vector.json`](eval/results/answers-vector.json) is the middle run (0.923). The rerank row above was measured with the old rule and was not re-run.
+- Until 2026-12-05, [`eval/results/answers-vector.json`](eval/results/answers-vector.json) was the middle run (0.923). The rerank row above was measured with the old rule and was not re-run.
 - Guard: `tests/test_api.py::test_answer_prompt_asks_for_strict_citations` fails if the rule leaves the prompt.
+
+### Less thinking, same answers (2026-12-05)
+
+Qwen 3.8 thinks before it answers, and the thinking is billed as output tokens. `OPENAI_REASONING_EFFORT` now sets `reasoning.effort` on the Responses call, and `eval.answers` records the run's output tokens (thinking included) and answer seconds. Same models, same prompt, same 40 questions, three runs each:
+
+| Reasoning effort | Output tokens, 3 runs | Citation precision | Correct | Unanswerable: said "could not find" | False "could not find" |
+| --- | --- | --- | --- | --- | --- |
+| model default (not sent) | 6,604, 6,820, 6,821 | 0.957, 0.958, 0.915 | 30 / 30 each | 10 / 10 each | 1, 0, 0 / 30 |
+| `none` (no thinking) | 891, 1,050, 1,031 | 0.972, 0.923, 0.946 | **26, 25, 27 / 30** | 10 / 10 each | 0 / 30 each |
+| **`low`** | **6,012, 5,870, 5,919** | **0.949, 0.944, 0.929** | **30 / 30** each | **10 / 10** each | **0 / 30** each |
+
+- `low` cuts output tokens by **12.1%** (mean 6,748 to 5,934; the ranges do not overlap) and keeps every quality number.
+- `none` cuts 85% but breaks answers: several replies were only `[1]`, and the E-42 answer dropped the "dock the scanner" step. Rejected.
+- Answer seconds were not compared: other local jobs shared the GPU during these runs (the same `low` setting took 108 to 376 s).
+- The `low` runs came after the default and `none` runs (which alternated), not interleaved with them.
+- [`eval/results/answers-vector.json`](eval/results/answers-vector.json) is now the middle `low` run (0.944, 5,870 tokens). OpenAI's API accepts `none` to `max`, but not every model takes every value, so the service still sends nothing unless the variable is set.
+- Guards: `tests/test_api.py::test_answer_passes_reasoning_effort_only_when_set` and `tests/test_api.py::test_stored_answer_run_keeps_low_reasoning_cost` (the stored run must be a `low` run below the lowest default run, 6,604 tokens).
 

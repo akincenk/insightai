@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -161,3 +163,24 @@ def test_answer_prompt_asks_for_strict_citations(monkeypatch):
     ai_engine.answer("q?", ["ctx"])
     assert "Cite only the excerpt that states the claim" in sent["instructions"]
     assert "could not find it in the documents" in sent["instructions"]
+
+
+@pytest.mark.parametrize("effort", [None, "none"])
+def test_answer_passes_reasoning_effort_only_when_set(monkeypatch, effort):
+    # guard for the 2026-12-05 cost cut (README): OPENAI_REASONING_EFFORT reaches the call; unset sends none
+    sent = {}
+    reply = SimpleNamespace(output_text="")
+    fake = SimpleNamespace(responses=SimpleNamespace(create=lambda **kw: sent.update(kw) or reply))
+    monkeypatch.setattr(ai_engine, "get_client", lambda: fake)
+    monkeypatch.setattr(ai_engine, "REASONING_EFFORT", effort)
+    ai_engine.answer("q?", ["ctx"])
+    assert sent.get("reasoning") == ({"effort": effort} if effort else None)
+
+
+def test_stored_answer_run_keeps_low_reasoning_cost():
+    # guard for the 2026-12-05 cost cut: stored run is a "low" run, under the lowest default run (6604 tokens)
+    path = Path(__file__).parent.parent / "eval" / "results" / "answers-vector.json"
+    summary = json.loads(path.read_text())["summary"]
+    assert summary["reasoning_effort"] == "low"
+    assert summary["output_tokens"] < 6604
+    assert summary["correct"] == "30/30" and summary["false_abstentions"] == "0/30"
