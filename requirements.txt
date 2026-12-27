@@ -1,6 +1,6 @@
 fastapi==0.168.4
 uvicorn==0.58.0
-python-multipart==0.0.36
+python-multipart==0.0.37
 PyMuPDF==2.3
 # NumPy 2.5 requires Python 3.12+, so 3.11 gets the last release that supports it.
 numpy==2.4.6; python_version < "3.12"
