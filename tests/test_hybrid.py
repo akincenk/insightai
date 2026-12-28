@@ -88,6 +88,43 @@ def test_answer_grading():
     assert grade(None, "The documents do not contain this.", hits) == {"abstained": True, "citations": 0}
 
 
+def test_a_repeated_citation_counts_once_and_supporting_pages_are_right():
+    from eval.answers import grade
+
+    hits = [("x", "a.pdf", 1, 0.9), ("y", "a.pdf", 2, 0.8), ("z", "b.pdf", 1, 0.7)]
+    item = {"source": "a.pdf", "page": 2, "facts": [["hold"]]}
+    text = "Range [1]. Put it on hold [2], tell quality [2], done [2]. Aside [3][9]."
+    g = grade(item, text, hits)
+    assert (g["citations"], g["gold_citations"]) == (4, 1)  # [9] does not exist: counted, never right
+    g = grade({**item, "supporting": [["a.pdf", 1]]}, text, hits)
+    assert (g["citations"], g["gold_citations"]) == (4, 2)
+    # a supporting page alone does not count as finding the answer page
+    assert not grade({**item, "supporting": [["a.pdf", 1]]}, text, hits[:1])["retrieved_gold"]
+
+
+def test_stored_answer_runs_match_the_current_grading():
+    # 2026-12-28 definition of citation precision: 31 / 32 for the stored vector run (0.944 with repeats counted)
+    import json
+    from pathlib import Path
+
+    from eval.answers import grade, summarise
+
+    here = Path(__file__).parent.parent / "eval"
+    data = json.loads((here / "answers.json").read_text())
+    pages = {(d["source"], i) for d in json.loads((here / "corpus.json").read_text())["documents"]
+             for i in range(1, len(d["pages"]) + 1)}  # fmt: skip
+    items = {it["q"]: it for it in data["answerable"]}
+    assert all((s, p) in pages for it in items.values() for s, p in it.get("supporting", []))
+    for name in ("answers-vector.json", "answers-vector-rerank.json"):
+        run = json.loads((here / "results" / name).read_text())
+        for r in run["rows"]:
+            got = grade(items.get(r["q"]), r["answer"], [("", s, p, 0.0) for s, p in r["pages"]])
+            assert got == {k: r[k] for k in got}, r["q"]
+        assert run["summary"].items() >= summarise(run["rows"]).items()
+        if name == "answers-vector.json":
+            assert run["summary"]["citation_precision"] >= 0.949  # 0.969 minus the 0.02 tolerance
+
+
 def test_answer_eval_runs_offline():
     from eval.answers import evaluate
 
