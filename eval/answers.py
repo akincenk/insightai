@@ -3,7 +3,8 @@ when the documents do not say?
 
 For each of the 30 handbook questions the answer must contain every gold fact (eval/answers.json; one
 alternative per group, case-insensitive), cite at least one excerpt, and its citations should point to the page
-that holds the answer. For 10 questions the handbook does not answer, the reply must say it could not find the
+that holds the answer, or to a page listed under "supporting" that states part of it. An excerpt cited several
+times in one answer counts once. For 10 questions the handbook does not answer, the reply must say it could not find the
 answer (the instruction in app/ai_engine.py) instead of inventing one.
 
 Grading is lexical, so it is lenient where a fact is a plain yes or no; citation precision and abstention are
@@ -45,11 +46,12 @@ def has_facts(text: str, facts: list[list[str]]) -> bool:
 
 def grade(item: dict | None, text: str, hits: list[tuple]) -> dict:
     """item None = an unanswerable question."""
-    refs = cited(text)
+    refs = sorted(set(cited(text)))
     if item is None:
         return {"abstained": abstained(text), "citations": len(refs)}
     gold = [i for i, h in enumerate(hits, 1) if (h[1], h[2]) == (item["source"], item["page"])]
-    good = [n for n in refs if n in gold]
+    support = {(item["source"], item["page"]), *((s, p) for s, p in item.get("supporting", []))}
+    good = [n for n in refs if 1 <= n <= len(hits) and (hits[n - 1][1], hits[n - 1][2]) in support]
     return {
         "correct": has_facts(text, item["facts"]),
         "cited": bool(refs),
@@ -57,6 +59,20 @@ def grade(item: dict | None, text: str, hits: list[tuple]) -> dict:
         "gold_citations": len(good),
         "retrieved_gold": bool(gold),
         "abstained": abstained(text),
+    }
+
+
+def summarise(rows: list[dict]) -> dict:
+    ans = [r for r in rows if "correct" in r]
+    una = [r for r in rows if "correct" not in r]
+    n_cit = sum(r["citations"] for r in ans)
+    return {
+        "correct": f"{sum(r['correct'] for r in ans)}/{len(ans)}",
+        "cited": f"{sum(r['cited'] for r in ans)}/{len(ans)}",
+        "citation_precision": round(sum(r["gold_citations"] for r in ans) / n_cit, 3) if n_cit else None,
+        "gold_page_retrieved": f"{sum(r['retrieved_gold'] for r in ans)}/{len(ans)}",
+        "false_abstentions": f"{sum(r['abstained'] for r in ans)}/{len(ans)}",
+        "abstained_when_unanswerable": f"{sum(r['abstained'] for r in una)}/{len(una)}",
     }
 
 
@@ -72,20 +88,13 @@ def evaluate(embed, answer, k: int = 3, mode: str = "vector", rerank: bool = Fal
         t0 = time.perf_counter()
         text = answer(q, [h[0] for h in hits])
         sec = round(time.perf_counter() - t0, 2)
-        rows.append({"q": q, "answer": text, **grade(item, text, hits), "seconds": sec})
-        print(json.dumps({"q": q[:50], **{x: y for x, y in rows[-1].items() if x not in ("q", "answer")}}), flush=True)
-    ans = [r for r in rows if "correct" in r]
-    una = [r for r in rows if "correct" not in r]
-    n_cit = sum(r["citations"] for r in ans)
-    summary = {
-        "correct": f"{sum(r['correct'] for r in ans)}/{len(ans)}",
-        "cited": f"{sum(r['cited'] for r in ans)}/{len(ans)}",
-        "citation_precision": round(sum(r["gold_citations"] for r in ans) / n_cit, 3) if n_cit else None,
-        "gold_page_retrieved": f"{sum(r['retrieved_gold'] for r in ans)}/{len(ans)}",
-        "false_abstentions": f"{sum(r['abstained'] for r in ans)}/{len(ans)}",
-        "abstained_when_unanswerable": f"{sum(r['abstained'] for r in una)}/{len(una)}",
-        "answer_seconds": round(sum(r["seconds"] for r in rows), 1),
-    }
+        pages = [[h[1], h[2]] for h in hits]  # lets a stored run be graded again without the models
+        rows.append({"q": q, "answer": text, "pages": pages, **grade(item, text, hits), "seconds": sec})
+        print(
+            json.dumps({"q": q[:50], **{x: y for x, y in rows[-1].items() if x not in ("q", "answer", "pages")}}),
+            flush=True,
+        )
+    summary = {**summarise(rows), "answer_seconds": round(sum(r["seconds"] for r in rows), 1)}
     return {"summary": summary, "rows": rows}
 
 

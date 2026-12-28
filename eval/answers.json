@@ -1,5 +1,5 @@
 {
- "_note": "Gold facts for the 30 handbook questions (every group must appear, any one alternative per group, case-insensitive) and 10 questions the handbook does not answer.",
+ "_note": "Gold facts for the 30 handbook questions (every group must appear, any one alternative per group, case-insensitive) and 10 questions the handbook does not answer. \"supporting\" lists other pages that state part of the answer; citing them is not an error.",
  "answerable": [
   {
    "q": "What is form RX-17 used for?",
@@ -288,6 +288,7 @@
    "q": "The fridge goods were too warm on arrival. What now?",
    "source": "temperature.pdf",
    "page": 2,
+   "supporting": [["temperature.pdf", 1]],
    "facts": [
     [
      "hold",

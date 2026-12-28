@@ -247,3 +247,19 @@ Qwen 3.8 thinks before it answers, and the thinking is billed as output tokens. 
 - [`eval/results/answers-vector.json`](eval/results/answers-vector.json) is now the middle `low` run (0.944, 5,870 tokens). OpenAI's API accepts `none` to `max`, but not every model takes every value, so the service still sends nothing unless the variable is set.
 - Guards: `tests/test_api.py::test_answer_passes_reasoning_effort_only_when_set` and `tests/test_api.py::test_stored_answer_run_keeps_low_reasoning_cost` (the stored run must be a `low` run below the lowest default run, 6,604 tokens).
 
+### What citation precision counts (2026-12-28)
+
+This is a change of the metric, not an improvement: the prompt, the settings and the stored answers are the same, no answer was generated again. The old number was misleading in two ways:
+
+- It counted every repeat of the same `[n]`. In the three `low` runs above the answers cited the same excerpts, yet the number moved between 0.929 and 0.949 only because a marker was repeated more or less often. A cited excerpt now counts once per answer.
+- It accepted one page per question. "The fridge goods were too warm on arrival" is answered by the excursion procedure (`temperature.pdf` page 2), which says "outside the range"; the range itself, 2 to 8 °C, is on page 1. Page 1 is now listed as a supporting page in [`eval/answers.json`](eval/answers.json).
+
+| Stored run | Old | Each excerpt once | **New: and the supporting page** |
+| --- | --- | --- | --- |
+| vector, top 3 | 0.944 | 30 / 32 (0.938) | **31 / 32 (0.969)** |
+| vector + rerank, top 3 (old prompt) | 0.852 | 29 / 34 (0.853) | **30 / 34 (0.882)** |
+
+- The other off-page citation stays an error. For a delivery with fewer boxes the answer also cites `receiving.pdf` page 1, but that page only describes the normal arrival check and says nothing about a shortage or its paperwork.
+- "Gold page retrieved" still accepts only the answer page.
+- All citation numbers in the sections above use the old count and cannot be compared with the new one.
+- Guard: `tests/test_hybrid.py::test_stored_answer_runs_match_the_current_grading` grades the stored answers again and fails below 0.949 (the new value minus 0.02).
